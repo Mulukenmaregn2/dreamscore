@@ -1,0 +1,275 @@
+
+    .id-card {
+      width: 500px;
+      height: 280px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .id-header {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-bottom: 2px solid #000;
+      background: #f8f9fa;
+    }
+    .id-header img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      margin-right: 10px;
+    }
+    .id-body {
+      display: flex;
+      padding: 10px;
+    }
+    .id-body img {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid #000;
+    }
+    .id-info {
+      margin-left: 15px;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .id-footer {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      padding: 4px;
+      border-top: 2px solid #000;
+      background: #f8f9fa;
+    }
+      .image-drop1 {
+          min-width: 100%;
+          max-width: 100%; 
+          min-height: 100px;
+          max-height:120px; 
+          object-fit:cover;
+          object-position: center;
+        }
+    .border-dashed {
+  border-style: dashed !important;
+}
+.border-solid {
+  border-style: solid !important;
+}
+.border-dotted {
+  border-style: dotted !important;
+}
+.border-double {
+  border-style: double !important;
+}
+
+.border-groove {
+  border-style: groove !important;
+}
+
+.border-inset {
+  border-style: inset !important;
+}
+.border-outset {
+  border-style: outset !important;
+}
+.border-hover:hover {
+  border-color: black !important;
+  color: black;
+}
+
+    /* --- THE DYNAMIC CUSTOM POPOVER PANEL CANVAS CONTAINER --- */
+    .custom-popover-wrapper { position: absolute; z-index: 60; display: none; max-width: 340px; background-color: #fff; border: 1px solid rgba(0,0,0,.175); border-radius: 0.5rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15); }
+    .custom-popover-header { padding: 0.5rem 1rem; margin-bottom: 0; font-size: 1rem; background-color: #f0f0f0; border-bottom: 1px solid rgba(0,0,0,.175); border-top-left-radius: calc(0.5rem - 1px); border-top-right-radius: calc(0.5rem - 1px); font-weight: 600; }
+    .custom-popover-body { padding: 0; max-height: 320px; overflow-y: auto; margin-bottom: 10px; }
+
+    /* EXACT DESIGN SPECIFICATIONS MATCHING CHAT-CONTACTS CLASS LAYERS */
+    .chat-contacts-list { display: flex; flex-direction: column; padding-left: 0; margin-bottom: 0; list-style: none; }
+    .list-group-item { position: relative; display: block; padding: 0.75rem 1rem; background-color: #fff; border-bottom: 1px solid rgba(0,0,0,.125); cursor: pointer; transition: background-color 0.15s ease; }
+    .list-group-item:last-child { border-bottom: 0; }
+    .list-group-item:hover { background-color: #f8f9fa; }
+    
+    .media { display: flex; align-items: flex-start; }
+    .media-head { flex-shrink: 0; margin-right: 0.75rem; }
+    .media-body { flex-grow: 1; display: flex; justify-content: space-between; position: relative; }
+    
+    /* AVATAR DECORATIVE STATES */
+    .avatar { position: relative; display: inline-block; width: 2.5rem; height: 2.5rem; background-color: #e9ecef; border-radius: 50%; text-align: center; }
+    .avatar-sm { width: 2.25rem; height: 2.25rem; }
+    .avatar-rounded .avatar-img { border-radius: 50%; }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+    
+    /* CHAT SIGNALS DOT AND NOTIFICATION BADGES */
+    .badge { display: inline-block; padding: 0.35em 0.65em; font-size: .75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 0.25rem; }
+    .badge-primary { color: #fff; background-color: #0d6efd; }
+    .badge-sm { padding: 0.25em 0.45em; font-size: .65em; }
+    .badge-pill { border-radius: 50rem; }
+    
+    .badge-indicator { padding: 0; width: 0.625rem; height: 0.625rem; border-radius: 50%; border: 2px solid #fff; }
+    .badge-success { background-color: #198754; }
+    .position-bottom-end-overflow-1 { position: absolute; bottom: 0; right: 0; transform: translate(10%, 10%); }
+
+    /* CONTENT CLIPPING TEXT RULES */
+    .user-name { font-weight: 600; font-size: 0.9rem; color: #212529; }
+    .user-last-chat { font-size: 0.8rem; color: #6c757d; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; }
+    .last-chat-time { font-size: 0.75rem; color: #adb5bd; text-align: right; margin-bottom: 0.25rem; }
+    
+    /* INTERNALLY GENERATED GENERIC AVATAR PLACEHOLDERS */
+    .avatar-soft-danger { background-color: #f8d7da; color: #842029; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .initial-wrap { font-size: 0.95rem; }
+    /* SYSTEM ACTIONS SUB-DROPMENUS PREVENT CONFLICT CLICKS */
+    .action-drp { position: relative; display: inline-block; float: right; margin-top: 0.25rem; }
+    .btn-flush-dark { background: transparent; border: none; padding: 2px; color: #adb5bd; cursor: pointer; border-radius: 0.25rem; }
+    .btn-flush-dark:hover { color: #212529; background: #e9ecef; }
+
+    
+
+
+
+
+
+
+
+
+  /* 1. Ensure the header cell remains stable and accommodates a larger element block */
+table.dataTable thead th.dt-orderable-asc,
+table.dataTable thead th.dt-orderable-desc {
+    position: relative !important;
+    padding-right: 40px !important; /* Slightly increased padding for larger icons */
+    vertical-align: middle !important;
+}
+
+/* 2. Style and position the master sorting container */
+table.dataTable thead th .dt-column-order {
+    position: absolute !important;
+    right: 12px !important;         /* 12px right-side margin buffer away from the boundary wall */
+    top: 55% !important;option
+    transform: translateY(-50%) !important;
+    margin: 0 !important;
+    
+    /* Global sizing upgrades */
+    font-size: 0.95rem !important;  /* Scale up to make icons visually bigger */
+    line-height: 5 !important;
+    width: 12px !important;
+    height: 22px !important;        /* Gives the sub-elements vertical tracks to separate */
+    
+    opacity: 0.4;                   /* Clean, faded look until interacted with */
+    transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+/* 3. Increase separation distance between the up and down arrows */
+table.dataTable thead th .dt-column-order::before,
+table.dataTable thead th .dt-column-order::after {
+    position: absolute !important;
+    left: 0 !important;
+    display: inline-block !important;
+}
+
+/* Push the UP arrow higher up */
+table.dataTable thead th .dt-column-order::before {
+    top: -6px !important;           /* Shifted upward */
+}
+
+/* Push the DOWN arrow lower down */
+table.dataTable thead th .dt-column-order::after {
+    bottom: -2px !important;        /* Shifted downward to create the separated gap */
+}
+
+/* 4. Boldly highlight the active sort arrows on user action */
+table.dataTable thead th:hover .dt-column-order,
+table.dataTable thead th.dt-ordering-asc .dt-column-order,
+table.dataTable thead th.dt-ordering-desc .dt-column-order {
+    opacity: 1 !important;          /* Sharp, clear color when active or hovered */
+}
+table.dataTable th{
+  min-width: 50px;
+}
+
+
+
+
+/* table boarder*/
+table.dataTable {
+    border-spacing: 0 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 50px !important;
+}
+
+/* Smooth out top header cell corners to match the table radius */
+table.dataTable thead tr:first-child th:first-child {
+    border-top-left-radius: 8px;
+}
+table.dataTable thead tr:first-child th:last-child {
+    border-top-right-radius: 8px;
+}
+
+/* Smooth out bottom row cell corners to match the table radius */
+table.dataTable tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+table.dataTable tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+
+
+
+
+
+/* Highlight only the allowed editable month cells on mouse hover */
+#example tbody tr td:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(3)):not(:last-child):hover {
+    background-color: #fcf8e3 !important;
+    cursor: pointer;
+}
+
+/* Remove hover highlight specifically from the automated 'Monthly Total Result' cells */
+/* In CSS, index offsets shift due to 1-indexing vs JS 0-indexing */
+#example tbody tr td:nth-child(5n+8):hover {
+    background-color: transparent !important;
+    cursor: not-allowed;
+}
+
+/* Give a distinct focus ring when a cell is actively clicked and being typed inside */
+#example tbody td[contenteditable="true"]:focus, th[contenteditable="true"]:focus {
+    outline: 2px solid #0e4988a2; /* Clean green focus ring */
+    border-radius: 3px;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 5px rgba(25, 135, 84, 0.5);
+}
+
+#example thead [contenteditable="true"] {
+  cursor: text;
+  pointer-events: auto;
+  user-select: text;
+  text-align: center;
+}
+
+.popover .evaluation-option-list {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#example .evaluation-popover-empty {
+  display: block;
+  width: 100%;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#example .evaluation-popover-empty:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: -2px;
+}
+
