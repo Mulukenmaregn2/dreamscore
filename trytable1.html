@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Contacts Matrix Selection Matrix</title>
+  <style>
+    /* COMPACT STRUCTURAL REPLICA OF STANDARD BOOTSTRAP GRID COMPONENT ENGINES */
+    *, ::after, ::before { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f8f9fa; color: #212529; margin: 0; padding: 3rem; }
+    .container { max-width: 960px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 0.375rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15); }
+    .mb-4 { margin-bottom: 1.5rem; }
+    
+    /* TABLE ARCHITECTURE */
+    .table { width: 100%; margin-bottom: 1rem; vertical-align: top; border-color: #dee2e6; border-collapse: collapse; }
+    .table th, .table td { padding: 0.75rem; border-bottom: 1px solid #dee2e6; text-align: left; }
+    .table-dark th { background-color: #212529; color: #fff; border-bottom: 0; }
+    .align-middle { vertical-align: middle !important; }
+    
+    /* BUTTON WORKFLOW LAYERS */
+    .btn { display: inline-block; font-weight: 400; text-align: center; vertical-align: middle; cursor: pointer; user-select: none; border: 1px solid transparent; padding: 0.25rem 0.5rem; font-size: 0.875rem; border-radius: 0.25rem; transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out; }
+    .btn-outline-primary { color: #0d6efd; border-color: #0d6efd; background-color: transparent; text-decoration: none; }
+    .btn-outline-primary:hover { color: #fff; background-color: #0d6efd; }
+    .d-none { display: none !important; }
+    .text-muted { color: #6c757d !important; }
+    .text-success { color: #198754 !important; }
+    .fw-semibold { font-weight: 600 !important; }
+    .me-2 { margin-right: 0.5rem; }
+
+    /* --- THE DYNAMIC CUSTOM POPOVER PANEL CANVAS CONTAINER --- */
+    .custom-popover-wrapper { position: absolute; z-index: 1060; display: none; max-width: 340px; background-color: #fff; border: 1px solid rgba(0,0,0,.175); border-radius: 0.5rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15); }
+    .custom-popover-header { padding: 0.5rem 1rem; margin-bottom: 0; font-size: 1rem; background-color: #f0f0f0; border-bottom: 1px solid rgba(0,0,0,.175); border-top-left-radius: calc(0.5rem - 1px); border-top-right-radius: calc(0.5rem - 1px); font-weight: 600; }
+    .custom-popover-body { padding: 0; max-height: 320px; overflow-y: auto; }
+
+    /* EXACT DESIGN SPECIFICATIONS MATCHING CHAT-CONTACTS CLASS LAYERS */
+    .chat-contacts-list { display: flex; flex-direction: column; padding-left: 0; margin-bottom: 0; list-style: none; }
+    .list-group-item { position: relative; display: block; padding: 0.75rem 1rem; background-color: #fff; border-bottom: 1px solid rgba(0,0,0,.125); cursor: pointer; transition: background-color 0.15s ease; }
+    .list-group-item:last-child { border-bottom: 0; }
+    .list-group-item:hover { background-color: #f8f9fa; }
+    
+    .media { display: flex; align-items: flex-start; }
+    .media-head { flex-shrink: 0; margin-right: 0.75rem; }
+    .media-body { flex-grow: 1; display: flex; justify-content: space-between; position: relative; }
+    
+    /* AVATAR DECORATIVE STATES */
+    .avatar { position: relative; display: inline-block; width: 2.5rem; height: 2.5rem; background-color: #e9ecef; border-radius: 50%; text-align: center; }
+    .avatar-sm { width: 2.25rem; height: 2.25rem; }
+    .avatar-rounded .avatar-img { border-radius: 50%; }
+    .avatar-img { width: 100%; height: 100%; object-fit: cover; }
+    
+    /* CHAT SIGNALS DOT AND NOTIFICATION BADGES */
+    .badge { display: inline-block; padding: 0.35em 0.65em; font-size: .75em; font-weight: 700; line-height: 1; text-align: center; white-space: nowrap; vertical-align: baseline; border-radius: 0.25rem; }
+    .badge-primary { color: #fff; background-color: #0d6efd; }
+    .badge-sm { padding: 0.25em 0.45em; font-size: .65em; }
+    .badge-pill { border-radius: 50rem; }
+    
+    .badge-indicator { padding: 0; width: 0.625rem; height: 0.625rem; border-radius: 50%; border: 2px solid #fff; }
+    .badge-success { background-color: #198754; }
+    .position-bottom-end-overflow-1 { position: absolute; bottom: 0; right: 0; transform: translate(10%, 10%); }
+
+    /* CONTENT CLIPPING TEXT RULES */
+    .user-name { font-weight: 600; font-size: 0.9rem; color: #212529; }
+    .user-last-chat { font-size: 0.8rem; color: #6c757d; max-width: 170px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0.15rem; }
+    .last-chat-time { font-size: 0.75rem; color: #adb5bd; text-align: right; margin-bottom: 0.25rem; }
+    
+    /* INTERNALLY GENERATED GENERIC AVATAR PLACEHOLDERS */
+    .avatar-soft-danger { background-color: #f8d7da; color: #842029; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .initial-wrap { font-size: 0.95rem; }
+
+    /* SYSTEM ACTIONS SUB-DROPMENUS PREVENT CONFLICT CLICKS */
+    .action-drp { position: relative; display: inline-block; float: right; margin-top: 0.25rem; }
+    .btn-flush-dark { background: transparent; border: none; padding: 2px; color: #adb5bd; cursor: pointer; border-radius: 0.25rem; }
+    .btn-flush-dark:hover { color: #212529; background: #e9ecef; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2 class="mb-4">Task Management Matrix</h2>
+    
+    <!-- SYSTEM LOG MATRIX DATA TABLE CONTAINER -->
+    <table class="table align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Task Action Item</th>
+          <th>Assigned Personnel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sprint Retrospective Deck Alignment</td>
+          <td>
+            <span class="assigned-text text-muted me-2">Unassigned</span>
+            <button type="button" class="btn btn-sm btn-outline-primary contact-popover-trigger">
+              Choose Staff
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>Database Schema Performance Optimization</td>
+          <td>
+            <span class="assigned-text text-muted me-2">Unassigned</span>
+            <button type="button" class="btn btn-sm btn-outline-primary contact-popover-trigger">
+              Choose Staff
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- --- THE FLOATING UI COMPONENT INSTANCE PANEL --- -->
+  <div id="globalPopover" class="custom-popover-wrapper">
+    <div class="custom-popover-header">Select Staff Member</div>
+    <div class="custom-popover-body">
+      <ul class="chat-contacts-list list-group list-group-flush">
+        
+        <!-- Contact Item Row 1 -->
+        <li class="list-group-item" data-name="Morgan Freeman">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded position-relative">
+                <!-- Inline SVG to guarantee avatar view placeholder without external network images -->
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#90caf9"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+                <span class="badge badge-success badge-indicator position-bottom-end-overflow-1"></span>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Morgan Freeman</div>
+                <div class="user-last-chat">Please send some insights of presentation</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="last-chat-time">Yesterday</div>
+                <span class="badge badge-primary badge-sm badge-pill">15</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- Contact Item Row 2 -->
+        <li class="list-group-item" data-name="Huma Therman">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded position-relative">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#a5d6a7"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+                <span class="badge badge-success badge-indicator position-bottom-end-overflow-1"></span>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Huma Therman</div>
+                <div class="user-last-chat">Typing...</div>
+              </div>
+              <div>
+                <div class="last-chat-time">10:25 PM</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+        <!-- Contact Item Row 3 -->
+        <li class="list-group-item" data-name="Charlie Chaplin">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#b0bec5"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Charlie Chaplin</div>
+                <div class="user-last-chat">Hello mike, thank you for inviting</div>
+              </div>
+              <div>
+                <div class="last-chat-time">5 min</div>
+                <span class="badge badge-primary badge-sm badge-pill">2</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+<!-- Contact Item Row 4 -->
+                <li class="list-group-item" data-name="Winston Churchill">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-soft-danger avatar-rounded">
+                <span class="initial-wrap">W</span>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Winston Churchill</div>
+                <div class="user-last-chat">Show me what reports you have left</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="last-chat-time">3:15 PM</div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- Contact Item Row 5 -->
+        <li class="list-group-item" data-name="Office Board">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#ffcc80"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">😐 Office Board</div>
+                <div class="user-last-chat">Huma: great work @jaquiline you ha</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="last-chat-time">Just now</div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const popover = document.getElementById('globalPopover');
+      let currentTriggerButton = null;
+
+      // 1. Control Popover Placement Positions Dynamic Geometry
+      document.querySelectorAll('.contact-popover-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          
+          if (currentTriggerButton === btn) {
+            closePopover();
+            return;
+          }
+
+          currentTriggerButton = btn;
+          
+          const rect = btn.getBoundingClientRect();
+          popover.style.top = (rect.bottom + window.scrollY + 6) + 'px';
+          popover.style.left = (rect.left + window.scrollX) + 'px';
+          popover.style.display = 'block';
+        });
+      });
+
+      // 2. Select Elements and Bind Values Inside Row Spans
+      document.querySelectorAll('.chat-contacts-list .list-group-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!currentTriggerButton) return;
+
+          const selectedName = item.getAttribute('data-name');
+          const targetParentCell = currentTriggerButton.closest('td');
+          const displayLabel = targetParentCell.querySelector('.assigned-text');
+
+          displayLabel.textContent = selectedName;
+          displayLabel.className = "assigned-text fw-semibold text-success me-2";
+
+          closePopover();
+        });
+      });
+
+      // 3. Document Blur-Click Body Dismiss Handler
+      document.addEventListener('click', (e) => {
+        if (!popover.contains(e.target)) {
+          closePopover();
+        }
+      });
+
+      function closePopover() {
+        popover.style.display = 'none';
+        currentTriggerButton = null;
+      }
+    });
+
+
+
+
+
+
+    
+//new bootstrap.Popover(document.getElementById('newPopover1'));
+
+/*
+
+
+let currentTriggerButton = null;
+
+export function clickteacher() {
+  const popover = document.getElementById('globalPopover');
+  if (!popover) return;
+  
+  // Ensure popover is at the root body layer for precise absolute math
+  if (popover.parentElement !== document.body) {
+    document.body.appendChild(popover);
+  }
+
+  document.body.removeEventListener('click', handleTriggerClick);
+  document.body.addEventListener('click', handleTriggerClick);
+
+  function handleTriggerClick(e) {
+    const btn = e.target.closest('.contact-popover-trigger');
+    if (!btn) return;
+    e.stopPropagation();
+    if (currentTriggerButton === btn) {
+      closePopover();
+      return;
+    }
+
+    currentTriggerButton = btn;
+    
+    const rect = btn.getBoundingClientRect();
+    popover.style.display = 'block';
+    
+    let topPos = rect.bottom + window.scrollY + 6;
+    let leftPos = rect.left + window.scrollX;
+    
+    const popoverWidth = popover.offsetWidth;
+    const viewportWidth = window.innerWidth;
+    
+    if (rect.left + popoverWidth > viewportWidth) {
+      leftPos = (rect.right + window.scrollX) - popoverWidth;
+    }
+    
+    if (leftPos < 0) leftPos = 10;
+
+    popover.style.top = topPos + 'px';
+    popover.style.left = leftPos + 'px';
+  }
+
+  document.querySelectorAll('.chat-contacts-list .list-group-item').forEach(item => {
+    // Remove old listeners to avoid multiple allocations stacking
+    const newItem = item.cloneNode(true);
+    item.parentNode.replaceChild(newItem, item);
+    
+    newItem.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!currentTriggerButton) return;
+
+      const selectedName = newItem.getAttribute('data-name');
+      const targetParentCell = currentTriggerButton.closest('td');
+      
+      // Update cell content safely
+      targetParentCell.innerHTML = `
+        <div class="d-inline border border-dashed p-1 px-5 border-hover rounded-2 contact-popover-trigger text-primary">
+          ${selectedName}
+        </div>`;
+      
+      closePopover();
+    });
+  });
+
+  // --- 4. GLOBAL CLICK OUTSIDE TO CLOSE ---
+  document.removeEventListener('click', handleOutsideClick);
+  document.addEventListener('click', handleOutsideClick);
+
+  function handleOutsideClick(e) {
+    if (!popover.contains(e.target)) {
+      closePopover();
+    }
+  }
+
+  function closePopover() {
+    popover.style.display = 'none';
+    currentTriggerButton = null;
+  }
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+
+export	function clickteacher(){
+	let currentTriggerButton = null;
+  const popover = document.getElementById('globalPopover');
+  document.body.appendChild(popover);
+    document.querySelectorAll('.contact-popover-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          
+          if (currentTriggerButton === btn) {
+            closePopover();
+            return;
+          }
+
+          currentTriggerButton = btn;
+					const rect = btn.getBoundingClientRect();
+          popover.style.display = 'block';
+          let topPos = rect.bottom + window.scrollY + 6;
+          let leftPos = rect.left + window.scrollX;
+    
+          const popoverWidth = popover.offsetWidth;
+          const viewportWidth = window.innerWidth;
+    
+          if (rect.left + popoverWidth > viewportWidth) {
+            leftPos = (rect.right + window.scrollX) - popoverWidth;
+          }
+          if (leftPos < 0) leftPos = 10;
+
+          popover.style.top = topPos + 'px';
+          popover.style.left = leftPos + 'px';
+        });
+    });
+
+      document.querySelectorAll('.chat-contacts-list .list-group-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!currentTriggerButton) return;
+          const selectedName = item.getAttribute('data-name');
+          const targetParentCell = currentTriggerButton.closest('td');
+          targetParentCell.innerHTML = `<div class="d-inline border border-dashed p-1 px-5 border-hover rounded-2 contact-popover-trigger text-primary">${selectedName}</div>`;
+          closePopover();
+          clickteacher();
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!popover.contains(e.target)) {
+          closePopover();
+        }
+      });
+      function closePopover() {
+        popover.style.display = 'none';
+        currentTriggerButton = null;
+      }
+}
+
+*/
+
+
+
+  </script>
+  <!--list teachers diffrent way
+
+  https://www.youtube.com/shorts/sEk026fn7UY
+
+  https://www.youtube.com/shorts/jhahkQF2sr0
+
+  https://www.youtube.com/shorts/Lvtw5XiwCoA
+
+  https://www.youtube.com/shorts/WZcSLtfzCOM
+
+  https://www.youtube.com/shorts/gHHrU4-N0kQ
+
+  https://www.youtube.com/results?search_query=hand+harvesting+machine
+
+  https://www.youtube.com/watch?v=q56qorkhDyM
+
+  https://www.youtube.com/watch?v=yndWdlSRdMs
+
+  https://www.youtube.com/watch?v=qXQBKJszf8o
+  
+ Contact Item Row 2
+        <li class="list-group-item" data-name="Huma Therman">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded position-relative">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#a5d6a7"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+                <span class="badge badge-success badge-indicator position-bottom-end-overflow-1"></span>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Huma Therman</div>
+                <div class="user-last-chat">Typing...</div>
+              </div>
+              <div>
+                <div class="last-chat-time">10:25 PM</div>
+              </div>
+            </div>
+          </div>
+        </li>
+        
+  Contact Item Row 3
+        <li class="list-group-item" data-name="Charlie Chaplin">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#b0bec5"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Charlie Chaplin</div>
+                <div class="user-last-chat">Hello mike, thank you for inviting</div>
+              </div>
+              <div>
+                <div class="last-chat-time">5 min</div>
+                <span class="badge badge-primary badge-sm badge-pill">2</span>
+              </div>
+            </div>
+          </div>
+        </li>
+
+Contact Item Row 4
+                <li class="list-group-item" data-name="Winston Churchill">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-soft-danger avatar-rounded">
+                <span class="initial-wrap">W</span>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name">Winston Churchill</div>
+                <div class="user-last-chat">Show me what reports you have left</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="last-chat-time">3:15 PM</div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+  Contact Item Row 5
+        <li class="list-group-item" data-name="Office Board">
+          <div class="media">
+            <div class="media-head">
+              <div class="avatar avatar-sm avatar-rounded">
+                <svg class="avatar-img" viewBox="0 0 100 100" xmlns="http://w3.org"><circle cx="50" cy="50" r="50" fill="#ffcc80"/><circle cx="50" cy="40" r="20" fill="#fff"/><path d="M20,80 C20,60 80,60 80,80" fill="#fff"/></svg>
+              </div>
+            </div>
+            <div class="media-body">
+              <div>
+                <div class="user-name"> Office Board</div>
+                <div class="user-last-chat">Huma: great work @jaquiline you ha</div>
+              </div>
+              <div style="text-align: right;">
+                <div class="last-chat-time">Just now</div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+  -->
+</body>
+</html>

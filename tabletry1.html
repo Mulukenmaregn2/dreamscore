@@ -1,0 +1,328 @@
+<html>
+  <head>
+	  <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyranzi School System</title>
+    <meta name="description" content="A modern school with modern system"/>
+    <link rel="shortcut icon" href="assets/img/hz_logo_sm.png">
+    <link rel="icon" href="assets/img/hz_logo_sm.png" type="image/x-icon">
+	  <!-- Daterangepicker CSS -->
+    <link href="assets/css/daterangepicker.html" rel="stylesheet" type="text/css" />
+	  <!-- Data Table CSS -->
+    <link href="assets/css/dataTables.bootstrap5.min.html" rel="stylesheet" type="text/css" />
+    <link href="assets/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+	  <!-- CSS -->
+    <link href="assets/css/style.css" rel="stylesheet" type="text/css">
+    <link href="assets/css/main.css" rel="stylesheet" type="text/css">
+
+  </head>
+  <body>
+    <!-- Page Body -->
+    <div class="hk-pg-body pt-2 p-3">
+      <div class="row">
+        <p class="col-12 h5 fw-3 border-top"><i class="bi bi-x-diamond"></i> Class Mark List</p>
+        <div class="ctslist">
+          <p class="h6 col-12 text-primary border-bottom">Grade 9 Section: A</p>
+          <div class="overflow-x-scroll">
+            <table id="example" class="table-responsive table-striped table-bordered rounded-4 table-sm display compact">
+              <thead>
+                <tr>
+                  <th rowspan="4" class="enable-sort">Roll No.</th>
+                  <th rowspan="4" class="enable-sort" style="min-width:200px;">Student Full Name </th>
+                  <th rowspan="3" class="enable-sort">Sex</th>
+                  <th colspan="5">መስከረም / September</th>
+                  <th colspan="5">ጥቅምት / October</th>
+                  <th colspan="5">ህዳር / November</th>
+                  <th colspan="5">ታህሳስ / December</th>
+                  <th colspan="5">ጥር /January</th>
+                  <th rowspan="4">checklist</th>
+                </tr>
+                <tr></tr>
+                <tr></tr>
+                <tr></tr>
+              </thead>
+              <tbody class="table-group-divider">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /Page Body -->	
+         
+        
+
+    <template class="evaluation-options">
+      <nav class="nav nav-pills nav-justified" id="evaluationTabs" role="tablist">
+        <button class="nav-link active small" id="summative-tab" data-bs-toggle="tab" data-bs-target="#summative-pane" type="button" role="tab" aria-controls="summative-pane" aria-selected="false">Summative</button>
+        <button class="nav-link small" id="formative-tab" data-bs-toggle="tab" data-bs-target="#formative-pane" type="button" role="tab" aria-controls="formative-pane" aria-selected="true">Formative</button>
+      </nav>
+      <div class="tab-content  bg-secondary-light-4 pt-2" id="evaluationTabsContent">
+        <div class="tab-pane fade" id="formative-pane" role="tabpanel" aria-labelledby="formative-tab" tabindex="0">
+          <div class="evaluation-option-list d-grid gap-1">
+      <button type="button" class="btn evval btn-sm btn-light text-start" data-value="1">Classwork</button>
+              </div>
+            </div>
+   <div class="tab-pane fade show active" id="summative-pane" role="tabpanel" aria-labelledby="summative-tab" tabindex="0">
+    <div class="evaluation-option-list d-grid gap-1">
+      <button type="button" class="btn evval btn-sm btn-light text-start" data-value="1">Classwork</button>
+    </div>
+   </div>
+  
+   </div>
+
+    
+        </template>
+
+
+    <script>
+  
+    const template = document.querySelector("template.evaluation-options");
+
+    // Target BOTH lists by their parent tab ID so you don't mix them up
+    const formativeList = template.content.querySelector("#formative-pane .evaluation-option-list");
+    const summativeList = template.content.querySelector("#summative-pane .evaluation-option-list");
+    var formative = ["Classwork","Homework","Assignment","Group Work","Quiz","Interview","Open test","Exercise Book",
+      "Observation","Oral Questioning","Reading and Writing","Writing","Reading","Listening","Drawing","Dramatic Reading",
+      "Role Play","Flow Chart","Graphic (Table illustration)","Poem","Concept map","Other"];
+    var summative = ["Final Exam","Model Exam 1","Model Exam 2","Mid Exam 1","Mid Exam 2","Mid Exam 3",
+      "School level Assesment","Woreda level Assesment","Zone level Assesment","Region level Assesment",
+      "Federal level Assesment","Lab test","Virtual Exam","Project work","Oral Presentation","Dance / Movement",
+      "Gymnastics (Athletic Competition)","Musical recital","Portfolio","Field work"];
+    const createButtons = (list) =>list.map((item, i) => `
+    <button type="button" class="btn evval btn-sm btn-light text-start" data-value="${i + 1}">${item}</button>`).join('');
+    formativeList.innerHTML = createButtons(formative);
+    summativeList.innerHTML = createButtons(summative);
+    </script>
+
+    
+   	<script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script>
+      let table1 = document.getElementsByTagName("table")[0];
+      let thead1 = table1.getElementsByTagName("thead")[0];
+      let tbody1 = table1.getElementsByTagName("tbody")[0];
+      let tr2 = thead1.getElementsByTagName("tr")[1];
+      let tr3 = thead1.getElementsByTagName("tr")[2];
+      let tr4 = thead1.getElementsByTagName("tr")[3];
+      var a1 = "<td></td>".repeat(29);
+
+      
+
+
+
+      tr2.innerHTML = '<th colspan="5">Type of Evaluation and Amount / ምዘና አይነት እና መጠን</th>'.repeat(5);
+      tr3.innerHTML = '<th></th>'.repeat(25);
+      tr4.innerHTML = '<th>Evaluation(%)</th>'+'<th></th>'.repeat(25);
+      let th3 = tr3.getElementsByTagName("th");
+      let th4 = tr4.getElementsByTagName("th");
+      tbody1.innerHTML += `<tr>${a1}</tr>`.repeat(5);
+
+
+      Object.keys(th3).forEach(index =>{
+        th3[index].style.cssText = "min-width: 120px;";
+        if((index-4)%5==0){
+          th3[index].innerText = "Monthly Total Result";
+        } else{
+          th3[index].classList.add('m-0', 'p-0');
+          th3[index].contentEditable = "true";
+          var a1 = "Click to select";
+          if(localStorage.getItem("au2"+index)){
+            var a1 = localStorage.getItem("au2"+index);
+          }
+          th3[index].innerHTML=`<button type="button" class="btn btnev btn-sm btn-outline-primary popover-dismiss p-1 m-1" data-bs-trigger="click"  data-bs-toggle="popover"  data-bs-title="Popover title" data-bs-content="Some content">${a1}</button>`;
+        }
+      });
+      Object.keys(th4).forEach(index =>{
+        if((index)%5==0 && !(index==0)){
+          th4[index].contentEditable = "false";
+          //th4[index].style.outline = '2px solid red';
+          //th4[index].style.outlineOffset = '-2px';
+        } else if(!(index==0)){
+          th4[index].contentEditable = "true";
+          // 1. Block non-numeric typing (allows backspace, arrows, etc. automatically)
+          th4[index].addEventListener('beforeinput', (e) => {
+            if (e.data && !/^\d+$/.test(e.data)) {
+              e.preventDefault();
+            }
+          });
+          // 2. Sanitize pasted content so only digits are inserted
+          th4[index].addEventListener('paste', (e) => {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData('text');
+            const digitsOnly = text.replace(/\D/g, '');
+            // Insert clean text at the current cursor position 
+            const selection = window.getSelection(); 
+            if (!selection.rangeCount) return;  
+            selection.deleteFromDocument();  
+            selection.getRangeAt(0).insertNode(document.createTextNode(digitsOnly));
+            selection.collapseToEnd();
+          });
+        }
+      });
+      const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+      const popoverList = [...popoverTriggerList].map(popoverTriggerEl => {
+        return new bootstrap.Popover(popoverTriggerEl, {
+          html: true,
+          sanitize: false, // Allows custom buttons, forms, or onclick attributes inside the popover
+          content: function () {
+            return document.querySelector('.evaluation-options').innerHTML;
+          },
+          title: 'Choose evaluation'
+        });
+      });
+
+
+
+      let activeTriggerBtn = null;
+
+      // Track which button opened the current popover
+      document.addEventListener('show.bs.popover', function (e) {
+      // Close any other open popovers first
+      popoverTriggerList.forEach((triggerEl) => {
+        if (triggerEl !== e.target) {
+          const instance = bootstrap.Popover.getInstance(triggerEl);
+          if (instance) instance.hide();
+        }
+      });
+      activeTriggerBtn = e.target;
+      });
+
+      document.addEventListener('click', function (e) {
+        // 1. Check if the user clicked an item INSIDE an open popover
+        const openPopover = e.target.closest('.popover');
+        if (openPopover && activeTriggerBtn) {
+          // Tip: Give your selectable items inside .evaluation-options a class like ".eval-item"
+          // Otherwise, clicking empty space or headers in the popover will change the button text!
+          const selectedOption = e.target.closest('.eval-item') || e.target;
+    
+          // Prevent updating if they clicked the popover title or container background
+          if (!e.target.classList.contains('popover-header') && !e.target.classList.contains('popover-body') && !(selectedOption.innerText.trim()=="Summative") && !(selectedOption.innerText.trim()=="Formative")) {
+            activeTriggerBtn.innerText = selectedOption.innerText.trim();
+           
+            const cell = activeTriggerBtn.parentNode.closest('th');
+            //alert(cell.innerHTML);
+  
+  activeCell = cell;
+
+  let i = cell.parentElement.rowIndex; // Row number (0-based)
+  let j = cell.cellIndex; 
+            localStorage.setItem('au'+i+j,selectedOption.innerText.trim());
+      
+            const instance = bootstrap.Popover.getInstance(activeTriggerBtn);
+            if (instance) instance.hide();
+          }
+          return;
+        }
+
+
+        // 2. If clicked outside both the button and the popover, close all open popovers
+        popoverTriggerList.forEach((triggerEl) => {
+          const popoverInstance = bootstrap.Popover.getInstance(triggerEl);
+          if ( popoverInstance &&
+          popoverInstance.tip && // <-- This prevents the null crash!
+          !triggerEl.contains(e.target) &&
+          !popoverInstance.tip.contains(e.target)) {
+            popoverInstance.hide();
+          }
+        });
+      });
+
+
+      var a3 = thead1.getElementsByTagName("tr")[3].cells;
+      for (let i = 1;i<a3.length; i+= (i+1)%5 === 0 ? 2 : 1) {
+        if(localStorage.getItem("at3"+i)){
+          a3[i].innerText = localStorage.getItem("at3"+i);
+          var a2 = i+((5 - i % 5) % 5);
+          a3[a2].innerText = [...a3].slice(a2 - 4, a2).reduce((sum, el) => sum + (+el.innerText || 0), 0) + '%';
+        }
+        a3[i].addEventListener("keyup",function(){ 
+          var a2 = i+((5 - i % 5) % 5);
+          a3[a2].innerText = [...a3].slice(a2 - 4, a2).reduce((sum, el) => sum + (+el.innerText || 0), 0) + '%';
+          localStorage.setItem('at3'+i,a3[i].innerText);
+          alert(localStorage.getItem("at3"+i));
+          if(!a3[i].innerText.trim()){
+            a3[i].style.outline = '2px solid red';
+            a3[i].style.outlineOffset = '-2px';
+          } else {
+            a3[i].style.outline = '';
+            a3[i].style.outlineOffset = '';
+          }
+          var a4 = tbody1.getElementsByTagName("tr");
+          Object.keys(a4).forEach(index =>{
+            if(a3[i].innerText.trim()&&(parseFloat(a4[index].cells[i+2].innerText)||0)>(parseFloat(a3[i].innerText)||0)){
+              a4[index].cells[i+2].style.outline = '2px solid red';
+              a4[index].cells[i+2].style.outlineOffset = '-2px';
+            } else {
+              a4[index].cells[i+2].style.outline = '';
+              a4[index].cells[i+2].style.outlineOffset = '';
+            }
+          });
+        });
+      }
+
+
+      let trs = tbody1.getElementsByTagName("tr");
+      Object.keys(trs).forEach(index =>{
+        trs[index].cells[0].innerText = parseFloat(index)+1;
+        for(let i=3;i<29;i+= (i - 1) % 5 === 0 ? 2 : 1){
+          var a3 = trs[index].cells;
+          a3[i].contentEditable = "true";
+          if(localStorage.getItem('as'+index+i)){
+            var a2 = i+((7 - i % 5) % 5);
+            var a4 = thead1.getElementsByTagName("tr")[3].cells[i-2];
+            a3[i].innerText = localStorage.getItem('as'+index+i);
+            gofill(a2,a3,a4,i,index);
+          }
+          a3[i].addEventListener("keyup",function(){
+            var a2 = i+((7 - i % 5) % 5);
+            var a4 = thead1.getElementsByTagName("tr")[3].cells[i-2];
+            gofill(a2,a3,a4,i,index);
+            //here
+            localStorage.setItem('as'+index+i,a3[i].innerText);
+          });
+        }
+      });
+
+
+
+
+
+
+
+
+      function gofill(a2,a3,a4,i,index){
+            if(a4.innerText==""){
+              a4.style.outline = '2px solid red';
+              a4.style.outlineOffset = '-2px';
+            } else {
+              a3[i].style.outline = '';
+              a3[i].style.outlineOffset = '';
+            }
+            if(a4.innerText!==""&&(parseFloat(a4.innerText)||0)<(parseFloat(a3[i].innerText)||0)){
+              a3[i].style.outline = '2px solid red';
+              a3[i].style.outlineOffset = '-2px';
+            } else {
+              a3[i].style.outline = '';
+              a3[i].style.outlineOffset = '';
+            }
+            a3[a2].innerText = [...a3].slice(a2 - 4, a2).reduce((sum, el) => sum + (+el.innerText || 0), 0) + '%';
+      }
+
+
+
+
+      
+      
+          
+      /*document.querySelectorAll('.evval').forEach((element,index) =>{
+      element.addEventListener("click", function(){
+      alert(element.innerText);
+       });
+       });*/
+    </script>
+
+
+
+  </body>
+</html>

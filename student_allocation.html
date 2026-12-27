@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from ethiodreamschools.web.app/student_allocation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 17 Feb 2026 05:29:02 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyranzi School System - Student Allocation</title>
+    <meta name="description" content="A modern school with modern system"/>
+    
+	<link rel="shortcut icon" href="assets/img/hz_logo_sm.png">
+    <link rel="icon" href="assets/img/hz_logo_sm.png" type="image/x-icon">
+	
+	<link href="assets/css/daterangepicker.html" rel="stylesheet" type="text/css" />
+
+	<link href="assets/css/dataTables.bootstrap5.min.html" rel="stylesheet" type="text/css" />
+    <link href="assets/css/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+	<link href="assets/css/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+	<div class="hk-wrapper" data-layout="vertical" data-layout-style="default" data-menu="light" data-footer="simple">
+		<nav class="hk-navbar navbar navbar-expand-xl navbar-light fixed-top">
+			<div class="container-fluid">
+			<div class="nav-start-wrap">
+				<button class="btn btn-icon btn-rounded btn-flush-dark flush-soft-hover navbar-toggle d-xl-none"><span class="icon"><span class="feather-icon"><i data-feather="align-left"></i></span></span></button>
+					
+				<form class="dropdown navbar-search">
+					<div class="dropdown-toggle no-caret" data-bs-toggle="dropdown" data-dropdown-animation data-bs-auto-close="outside">
+						<a href="#" class="btn btn-icon btn-rounded btn-flush-dark flush-soft-hover d-xl-none"><span class="icon"><span class="feather-icon"><i data-feather="search"></i></span></span></a>
+						<div class="input-group d-xl-flex d-none">
+							<span class="input-affix-wrapper input-search affix-border">
+								<input type="text" class="form-control bg-transparent" data-navbar-search-close="false" placeholder="Search..." aria-label="Search">
+								
+							</span>
+						</div>
+					</div>
+				</form>
+				</div>
+			<div class="nav-end-wrap">
+			</div>
+			</div>									
+		</nav>
+		<div class="hk-menu">
+			<div class="menu-header">
+				<span>
+					<a class="navbar-brand d-flex align-items-center" href="index.html">
+						<img class="brand-img img-fluid" style="width: 45px; height: 45px; margin-right: 10px;" src="assets/img/hz_logo_md.png" alt="brand" />
+						<div class="d-inline-block nav-link-text">
+							<b class="mb-0" style="color: #9b5e02; margin-bottom: 0px;">Hyranzi</b>
+							<div class="fs-7 text-muted mt-0">School System</div>
+						</div>
+					</a>
+					<button class="btn btn-icon btn-rounded btn-flush-dark flush-soft-hover navbar-toggle">
+						<span class="icon">
+							<span class="svg-icon fs-5">
+								<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-arrow-bar-to-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+									<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+									<line x1="10" y1="12" x2="20" y2="12"></line>
+									<line x1="10" y1="12" x2="14" y2="16"></line>
+									<line x1="10" y1="12" x2="14" y2="8"></line>
+									<line x1="4" y1="4" x2="4" y2="20"></line>
+								</svg>
+							</span>
+						</span>
+					</button>
+				</span>
+			</div>
+			<div data-simplebar class="nicescroll-bar">
+			</div>
+			</div>
+        <div id="hk_menu_backdrop" class="hk-menu-backdrop"></div>
+        <div class="hk-pg-wrapper">
+			<div class="container-xxl">
+				<div class="hk-pg-header pg-header-wth-tab pt-7">
+					<div class="d-flex">
+						<div class="d-flex flex-wrap justify-content-between flex-1">
+							<div class="mb-lg-0 mb-2 me-8">
+								<h1 class="pg-title"><i class="ri-git-merge-line me-1"></i>Student Allocation</h1>
+								<p>Allocate to designated grade and class registered students here.</p>
+							</div>
+						</div>
+					</div>
+					<ul id="main-grade-tabs" class="nav nav-line nav-light nav-tabs border-bottom">
+						<li class="nav-item">
+							<a class="nav-link active" data-grade-key="grade9" data-grade-val="9" href="#">
+								<span class="nav-link-text">Grade 9</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" data-grade-key="grade10" data-grade-val="10" href="#">
+								<span class="nav-link-text">Grade 10</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" data-grade-key="grade11-natural" data-grade-val="11" href="#">
+								<span class="nav-link-text">Grade 11 Natural</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" data-grade-key="grade11-social" data-grade-val="11" href="#">
+								<span class="nav-link-text">Grade 11 Social</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" data-grade-key="grade12-natural" data-grade-val="12" href="#">
+								<span class="nav-link-text">Grade 12 Natural</span>
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" data-grade-key="grade12-social" data-grade-val="12" href="#">
+								<span class="nav-link-text">Grade 12 Social</span>
+							</a>
+						</li>
+					</ul>
+				</div>
+				<div class="card text-center mt-2">
+                    <div class="card-header bg-primary-light-4">
+						<ul id="class-tabs" class="nav nav-tabs card-header-tabs">
+							</ul>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive">
+							<table id="student_allocation_table" class="table table-striped table-bordered w-100">
+								<thead>
+									<tr>
+										<th>Student ID</th>
+										<th>Student Name</th>
+										<th>Grade</th>
+										<th>Class</th>
+										<th>Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									</tbody>
+							</table>
+						</div>
+						<div id="table-info" class="p-3 text-muted">Select a grade and class to view students.</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		</div>
+    <script src="assets/js/sidebar.js"></script>
+	<script type="module" src="assets/js/side.state.js"></script>
+	<script>
+		// Assuming gowindow is defined in the side.state.js module or elsewhere
+		// gowindow('Student Allocation');
+	</script>
+
+	<script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/feather.min.js"></script>
+    <script src="assets/js/dropdown-bootstrap-extended.js"></script>
+	<script src="assets/js/simplebar.min.js"></script>
+	<script src="assets/js/dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap5.min.js"></script>
+	<script src="assets/js/dataTables.select.min.js"></script>
+	<script src="assets/js/moment.min.js"></script>
+	<script src="assets/js/daterangepicker.js"></script>
+	<script src="assets/js/daterangepicker-data.js"></script>
+	<script src="lib/5/map.html"></script>	
+	<script src="lib/5/geodata/worldLow.html"></script>
+	<script src="lib/5/themes/Animated.html"></script>
+	<script src="assets/js/apexcharts.min.js"></script>
+	<script src="assets/js/init.js"></script>
+	<script src="assets/js/chips-init.js"></script>
+
+	<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.2/firebase-app.js";
+import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.6.2/firebase-database.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAJXtAhCNGsDci-w1ww8gwGu23aAE6L_CM",
+    authDomain: "hyranzi.firebaseapp.com",
+    databaseURL: "https://hyranzi-default-rtdb.firebaseio.com",
+    projectId: "hyranzi",
+    storageBucket: "hyranzi.firebasestorage.app",
+    messagingSenderId: "545023994494",
+    appId: "1:545023994494:web:eb2028aa0d4423f51a062f",
+    measurementId: "G-Y9G3FY6HJ0"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const tbody = document.querySelector('#student_allocation_table tbody');
+const tableInfo = document.getElementById('table-info');
+let dataTableInstance = null;
+
+// cache classes per gradeCode to avoid DOM timing issues
+const classesCache = {};
+
+// Map UI grade tabs (gradeKey) to student.gr values
+const gradeCodeMap = {
+    'grade9': 'G9',
+    'grade10': 'G10',
+    'grade11-natural': 'G11NS',
+    'grade11-social': 'G11SS',
+    'grade12-natural': 'G12NS',
+    'grade12-social': 'G12SS'
+};
+
+let activeGradeKey = 'grade9';
+let activeGradeCode = gradeCodeMap[activeGradeKey];
+let activeClass = 'Unallocated';
+
+function setupGradeTabs() {
+    document.querySelectorAll('#main-grade-tabs .nav-link').forEach(link => {
+        link.addEventListener('click', async function(e) {
+            e.preventDefault();
+            document.querySelectorAll('#main-grade-tabs .nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            activeGradeKey = this.getAttribute('data-grade-key');
+            activeGradeCode = gradeCodeMap[activeGradeKey] || activeGradeKey;
+            activeClass = 'Unallocated';
+
+            // load classes then students
+            await loadClassesForGrade(activeGradeKey);
+        });
+    });
+}
+
+async function loadClassesForGrade(gradeKey) {
+    const classTabsContainer = document.getElementById('class-tabs');
+    classTabsContainer.innerHTML = '';
+
+    // Unallocated tab
+    const unallocatedTab = document.createElement('li');
+    unallocatedTab.className = 'nav-item';
+    unallocatedTab.innerHTML = `<a class="nav-link active" data-class-name="Unallocated" href="#">Unallocated</a>`;
+    classTabsContainer.appendChild(unallocatedTab);
+
+    try {
+        const gradeCode = gradeCodeMap[gradeKey] || gradeKey;
+        const classesRef = ref(db, `Classes/${gradeCode}`);
+        const snap = await get(classesRef);
+        const classes = snap.exists() ? snap.val() : null;
+
+        // cache classes by gradeCode
+        classesCache[gradeCode] = classes || null;
+
+        if (classes) {
+            Object.keys(classes).forEach(className => {
+                const capacity = classes[className];
+                const label = capacity ? `${className} (${capacity})` : className;
+                const li = document.createElement('li');
+                li.className = 'nav-item';
+                li.innerHTML = `<a class="nav-link" data-class-name="${className}" href="#">${label}</a>`;
+                classTabsContainer.appendChild(li);
+            });
+        }
+    } catch (err) {
+        console.error("Error loading classes:", err);
+        classesCache[gradeCodeMap[gradeKey] || gradeKey] = null;
+    }
+
+    setupClassTabs(classTabsContainer);
+    // after classes loaded, load students (ensures options available)
+    await loadStudents(activeGradeCode, activeClass);
+}
+
+function setupClassTabs(container) {
+    container.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            container.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+            activeClass = this.getAttribute('data-class-name') || 'Unallocated';
+            loadStudents(activeGradeCode, activeClass);
+        });
+    });
+}
+
+async function loadStudents(gradeCode, className) {
+    console.debug('loadStudents start', { gradeCode, className });
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-primary">Loading students...</td></tr>';
+    tableInfo.textContent = `Loading students for ${gradeCode} — ${className}`;
+
+    try {
+        const snap = await get(ref(db, 'Students List'));
+        if (!snap.exists()) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">No students found in the database.</td></tr>`;
+            tableInfo.textContent = `No students`;
+            return;
+        }
+
+        const all = snap.val();
+        const filtered = [];
+
+        // Flatten year -> uid -> student
+        for (const [batch, group] of Object.entries(all)) {
+            if (!group) continue;
+            for (const [uid, data] of Object.entries(group)) {
+                if (!data) continue;
+                // ensure field names tolerant
+                const studentGrade = (data.gr || data.grade || '').toString();
+                if (studentGrade === String(gradeCode)) {
+                    const s = Object.assign({}, data);
+                    s._uid = uid;
+                    s._batch = batch;
+                    filtered.push(s);
+                }
+            }
+        }
+
+        console.debug('loadStudents: filtered count', filtered.length);
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">No students in ${className} for ${gradeCode}.</td></tr>`;
+            tableInfo.textContent = `0 students`;
+            return;
+        }
+
+        // render rows
+        const rows = filtered.map(s => createStudentRow(s, className)).join('');
+        tbody.innerHTML = rows;
+        tableInfo.textContent = `Showing ${filtered.length} students for ${gradeCode} / ${className}`;
+
+        // DataTable safe re-init (if you use DataTables)
+        try {
+            if (window.jQuery && $.fn && $.fn.DataTable) {
+                const $table = $('#student_allocation_table');
+                if ($.fn.DataTable.isDataTable('#student_allocation_table')) {
+                    $table.DataTable().clear().destroy();
+                }
+                $table.DataTable({
+                    destroy: true,
+                    responsive: true,
+                    pageLength: 25,
+                    searching: true,
+                    columnDefs: [{ orderable: false, targets: -1 }]
+                });
+            }
+        } catch (dtErr) {
+            console.warn('DataTable init error', dtErr);
+        }
+
+    } catch (err) {
+        console.error('loadStudents error', err);
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">Error loading students: ${err && err.message ? err.message : err}</td></tr>`;
+        tableInfo.textContent = `Error`;
+    }
+}
+
+function createStudentRow(s, currentView) {
+    const studentName = s.fnm ? s.fnm.split(":").join(' ') : (s.enm || 'N/A');
+    const studentId = s.sid || s.stid || (s._uid ? s._uid.substring(0,8) : 'N/A');
+    const currentSection = (s.sec || s.section || 'unallocated').toString();
+    const gradeCode = s.gr || s.grade || '';
+
+    // get available classes for this grade from cache, fallback to empty array
+    const classObj = classesCache[gradeCode] || null;
+    let available = [];
+    if (classObj && typeof classObj === 'object') {
+        available = Object.keys(classObj);
+    } else {
+        // fallback: read any existing class-tabs labels
+        available = Array.from(document.querySelectorAll('#class-tabs .nav-link'))
+                         .map(t => t.getAttribute('data-class-name'))
+                         .filter(n => n && n !== 'Unallocated');
+    }
+
+    // build options safely even if available is empty
+    const options = available.length ? available.map(cls => `<option value="${cls}">${cls}</option>`).join('') : '<option value="">(no classes)</option>';
+
+    if (currentView === 'Unallocated') {
+        return `<tr data-uid="${s._uid}" data-batch="${s._batch}">
+                    <td>${studentId}</td>
+                    <td>${escapeHtml(studentName)}</td>
+                    <td>${escapeHtml(gradeCode || 'N/A')}</td>
+                    <td>${escapeHtml(currentSection !== 'unallocated' ? currentSection : 'Unallocated')}</td>
+                    <td>
+                        <select class="form-select form-select-sm alloc-section" style="width:140px; display:inline-block;">
+                            <option value="">Select Class</option>
+                            ${options}
+                        </select>
+                        <button class="btn btn-success btn-sm btn-allocate ms-2" data-uid="${s._uid}" data-batch="${s._batch}">Allocate</button>
+                    </td>
+                </tr>`;
+    } else {
+        return `<tr data-uid="${s._uid}" data-batch="${s._batch}">
+                    <td>${studentId}</td>
+                    <td>${escapeHtml(studentName)}</td>
+                    <td>${escapeHtml(gradeCode || 'N/A')}</td>
+                    <td>${escapeHtml(currentSection !== 'unallocated' ? currentSection : 'Unallocated')}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm btn-unallocate" data-uid="${s._uid}" data-batch="${s._batch}">Unallocate</button>
+                    </td>
+                </tr>`;
+    }
+}
+
+// small helper to avoid injecting raw HTML
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Use delegated handlers on tbody so they persist across re-renders
+tbody.addEventListener('click', async (e) => {
+    const allocBtn = e.target.closest('.btn-allocate');
+    const unallocBtn = e.target.closest('.btn-unallocate');
+
+    if (allocBtn) {
+        const tr = allocBtn.closest('tr');
+        const uid = allocBtn.dataset.uid;
+        const batch = allocBtn.dataset.batch;
+        const select = tr.querySelector('.alloc-section');
+        const section = select ? select.value : null;
+        if (!section) { alert('Please select a class.'); return; }
+        allocBtn.disabled = true;
+        try {
+            const studentsListPath = `Students List/${batch}/${uid}`;
+            const updates = {};
+            updates[`${studentsListPath}/sec`] = section;
+            await update(ref(db), updates);
+            await loadStudents(activeGradeCode, activeClass);
+        } catch (err) {
+            console.error("Allocation error:", err);
+            alert('Allocation failed. See console.');
+        } finally {
+            allocBtn.disabled = false;
+        }
+        return;
+    }
+
+    if (unallocBtn) {
+        const uid = unallocBtn.dataset.uid;
+        const batch = unallocBtn.dataset.batch;
+        if (!confirm('Unallocate this student?')) return;
+        unallocBtn.disabled = true;
+        try {
+            const studentsListPath = `Students List/${batch}/${uid}`;
+            const updates = {};
+            updates[`${studentsListPath}/sec`] = 'unallocated';
+            await update(ref(db), updates);
+            await loadStudents(activeGradeCode, activeClass);
+        } catch (err) {
+            console.error("Unallocation error:", err);
+            alert('Unallocation failed. See console.');
+        } finally {
+            unallocBtn.disabled = false;
+        }
+        return;
+    }
+});
+
+// Initialization
+document.addEventListener('DOMContentLoaded', () => {
+    setupGradeTabs();
+    // ensure first grade loads classes then students
+    loadClassesForGrade(activeGradeKey);
+});
+</script>
+</body>
+
+<!-- Mirrored from ethiodreamschools.web.app/student_allocation.html by HTTrack Website Copier/3.x [XR&CO'2014], Tue, 17 Feb 2026 05:29:02 GMT -->
+</html>
