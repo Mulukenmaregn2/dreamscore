@@ -216,7 +216,7 @@ async function monthly(){
           var a2 = i+((5 - i % 5) % 5);
           a3[a2].innerText = [...a3].slice(a2 - 4, a2).reduce((sum, el) => sum + (+el.innerText || 0), 0) + '%';
           localStorage.setItem('at3'+i,a3[i].innerText);
-          alert(localStorage.getItem("at3"+i));
+          //alert(localStorage.getItem("at3"+i));
           if(!a3[i].innerText.trim()){
             a3[i].style.outline = '2px solid red';
             a3[i].style.outlineOffset = '-2px';
