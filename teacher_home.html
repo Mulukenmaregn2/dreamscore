@@ -148,10 +148,11 @@
 	</div>
     <!-- /Wrapper -->
     <script src="assets/js/sidebar.js"></script>
-		<script type="module" src="assets/js/side.state.js"></script>
-		<script>
-			gowindow('Dashboard');
-		</script>
+		<script type="module">
+  import { gowindow } from './assets/js/side.state.js';
+  gowindow('Dashboard');
+</script>
+
 
 	<!-- jQuery -->
     <script src="assets/js/jquery.min.js"></script>
