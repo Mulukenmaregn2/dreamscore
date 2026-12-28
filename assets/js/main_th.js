@@ -150,25 +150,51 @@ async function monthly() {
     }
   });
 
+  // Protect Row 4 contentEditable cells from DataTables sorting clicks stealing focus
+  tr4.addEventListener('mousedown', (e) => {
+    const cell = e.target.closest('th[contenteditable="true"]');
+    if (cell) {
+      e.stopPropagation();
+    }
+  });
+
+  tr4.addEventListener('click', (e) => {
+    const cell = e.target.closest('th[contenteditable="true"]');
+    if (cell) {
+      e.stopPropagation();
+      cell.focus();
+    }
+  });
+
   Object.keys(th4).forEach(index => {
-    if (index % 5 == 0 && index != 0) {
-      th4[index].contentEditable = "false";
-    } else if (index != 0) {
-      th4[index].contentEditable = "true";
-      th4[index].addEventListener('beforeinput', (e) => {
-        if (e.data && !/^\d+$/.test(e.data)) {
-          e.preventDefault();
+    const idx = Number(index);
+    if (idx % 5 === 0 && idx !== 0) {
+      th4[idx].contentEditable = "false";
+    } else if (idx !== 0) {
+      th4[idx].contentEditable = "true";
+      th4[idx].style.cursor = "text";
+
+      th4[idx].addEventListener('beforeinput', (e) => {
+        if (e.data) {
+          const current = th4[idx].innerText;
+          if (!/^[0-9.]+$/.test(e.data) || (e.data === '.' && current.includes('.'))) {
+            e.preventDefault();
+          }
         }
       });
-      th4[index].addEventListener('paste', (e) => {
+
+      th4[idx].addEventListener('paste', (e) => {
         e.preventDefault();
         const text = (e.clipboardData || window.clipboardData).getData('text');
-        const digitsOnly = text.replace(/\D/g, '');
-        const selection = window.getSelection();
-        if (!selection.rangeCount) return;
-        selection.deleteFromDocument();
-        selection.getRangeAt(0).insertNode(document.createTextNode(digitsOnly));
-        selection.collapseToEnd();
+        const cleanNumber = text.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        document.execCommand('insertText', false, cleanNumber);
+      });
+
+      th4[idx].addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          th4[idx].blur();
+        }
       });
     }
   });
